@@ -224,19 +224,19 @@ internal sealed class MoviesRemasteredScraper
                 case "views":
                 {
                     var m = Regex.Match(text, @"\d+");
-                    if (m.Success) entry.Views = int.Parse(m.Value);
+                    if (m.Success && int.TryParse(m.Value, out var n)) entry.Views = n;
                     break;
                 }
                 case "reviews":
                 {
                     var m = Regex.Match(text, @"\d+");
-                    if (m.Success) entry.ReviewCount = int.Parse(m.Value);
+                    if (m.Success && int.TryParse(m.Value, out var n)) entry.ReviewCount = n;
                     break;
                 }
                 case "favorite":
                 {
                     var m = Regex.Match(text, @"\d+");
-                    if (m.Success) entry.FavoriteCount = int.Parse(m.Value);
+                    if (m.Success && int.TryParse(m.Value, out var n)) entry.FavoriteCount = n;
                     break;
                 }
             }
